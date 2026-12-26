@@ -1,0 +1,10 @@
+const mongoose = require('mongoose');
+const { Schema } = mongoose;
+const userSchema = new Schema({ name:{type:String,required:true,trim:true}, email:{type:String,required:true,unique:true,lowercase:true,trim:true}, passwordHash:{type:String,required:true}, role:{type:String,enum:['fan','admin'],default:'fan'}, createdAt:{type:Date,default:Date.now} });
+const ballSchema = new Schema({ matchId:{type:String,index:true,required:true}, seq:{type:Number,required:true}, innings:Number, over:Number, ball:Number, batter:String, bowler:String, runs:Number, extras:Number, extraType:String, isLegal:Boolean, wicket:Boolean, wicketType:String, commentary:String, createdAt:{type:Date,default:Date.now} });
+ballSchema.index({matchId:1,seq:1},{unique:true});
+const predictionSchema = new Schema({ matchId:String, userId:{type:Schema.Types.ObjectId,ref:'User'}, innings:Number, over:Number, bucket:String, points:{type:Number,default:0}, scored:Boolean, createdAt:{type:Date,default:Date.now} });
+predictionSchema.index({matchId:1,userId:1,innings:1,over:1},{unique:true});
+const chatSchema = new Schema({ matchId:String, userId:{type:Schema.Types.ObjectId,ref:'User'}, name:String, text:String, createdAt:{type:Date,default:Date.now} });
+const matchSchema = new Schema({ matchId:{type:String,unique:true}, title:String, teamA:String, teamB:String, status:String, innings:{type:Number,default:1}, currentOver:{type:Number,default:0}, currentBall:{type:Number,default:0}, nextSeq:{type:Number,default:1}, createdAt:{type:Date,default:Date.now} });
+module.exports = { User:mongoose.model('User',userSchema), Ball:mongoose.model('Ball',ballSchema), Prediction:mongoose.model('Prediction',predictionSchema), Chat:mongoose.model('Chat',chatSchema), Match:mongoose.model('Match',matchSchema) };
