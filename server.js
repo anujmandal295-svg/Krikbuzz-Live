@@ -1,7 +1,7 @@
 require('dotenv').config();
 const express=require('express'),http=require('http'),WebSocket=require('ws'),bcrypt=require('bcryptjs'),jwt=require('jsonwebtoken'),cors=require('cors'),rateLimit=require('express-rate-limit');
 const {pool,initDb}=require('./src/db');const {moderate}=require('./src/ai');const {createSimulator}=require('./src/simulator');
-const app=express(),server=http.createServer(app),wss=new WebSocket.Server({server,path:'/ws'});const PORT=process.env.PORT||3000,SECRET=process.env.JWT_SECRET;
+const app=express(),server=http.createServer(app),wss=new WebSocket.Server({server,path:'/ws'});app.set('trust proxy', 1);const PORT=process.env.PORT||3000,SECRET=process.env.JWT_SECRET;
 if(!SECRET)throw new Error('JWT_SECRET is missing from .env');
 app.use(cors({
     origin: process.env.CLIENT_ORIGIN || 'http://localhost:3000'
